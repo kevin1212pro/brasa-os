@@ -1,0 +1,44 @@
+{
+  "name": "brasa-os",
+  "version": "3.1.1",
+  "description": "Pantalla de inicio estilo consola",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.brasa.os",
+    "productName": "Brasa OS",
+    "files": [
+      "main.js",
+      "preload.js",
+      "optimizador.js",
+      "tienda.js",
+      "tienda-config.json",
+      "index.html",
+      "splash.html",
+      "juegos.js"
+    ],
+    "extraResources": [
+      "escanear.ps1",
+      "esperar-ventana.ps1"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true
+    },
+    "artifactName": "Brasa-OS-Setup-${version}.${ext}"
+  }
+}

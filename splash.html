@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Brasa OS</title><style>
+:root{--sel:#3ddc84;color-scheme:dark}html,body{height:100%;margin:0;background:#05090d}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;font-family:"Segoe UI",Arial,sans-serif}
+svg{width:96px;height:96px;filter:drop-shadow(0 0 14px var(--sel));animation:pu 1.8s 2.2s ease-in-out infinite}
+path,line{stroke:var(--sel);stroke-width:5;fill:none;stroke-linecap:round}
+.ar{stroke-dasharray:200;stroke-dashoffset:200;animation:dib 1.8s ease forwards}
+.ln{opacity:0;animation:fi .5s 1.6s forwards}
+.bn{letter-spacing:.35em;font-size:18px;color:#8fa9b0;opacity:0;animation:fi .8s 2.2s forwards}
+.bd{position:absolute;bottom:9vh;font-size:13px;color:#6f88a3;opacity:0;animation:fi .8s 3.4s forwards}
+@keyframes dib{to{stroke-dashoffset:0}}@keyframes fi{to{opacity:1}}@keyframes pu{50%{transform:scale(1.07)}}
+</style></head><body><svg viewBox="0 0 100 100"><path class="ar" d="M30 24 A33 33 0 1 0 70 24"/><line class="ln" x1="50" y1="10" x2="50" y2="46"/></svg><div class="bn">BRASA OS</div><div class="bd">Buscando tus juegos…</div></body></html>

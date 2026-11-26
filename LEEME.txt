@@ -1,0 +1,56 @@
+Brasa OS 3.1  (app de escritorio para Windows)
+
+INSTALAR / USAR
+  Necesitas Node.js (nodejs.org, version LTS) una sola vez, solo para construir la app.
+  1. Extrae el zip (clic derecho > Extraer todo). No lo abras desde dentro del zip.
+  2. "Probar app.bat" abre la app para probarla. Si Windows avisa de "editor desconocido", pulsa Ejecutar.
+  3. "Crear instalador.bat" genera Brasa-OS-Setup-3.1.1.exe en la carpeta dist\.
+     Ese instalador ya no necesita Node.
+     Si falla con "Cannot create symbolic link": activa el Modo desarrollador de Windows
+     (Configuracion > Privacidad y seguridad > Para programadores) y vuelve a ejecutarlo.
+     Mientras tanto puedes usar dist\win-unpacked\Brasa OS.exe directamente.
+
+OPTIMIZACION AL JUGAR (Ajustes > Rendimiento)
+  Al abrir un JUEGO (no un programa) Brasa OS hace, en este orden:
+   1. Cierra navegadores y apps de fondo de una lista fija (Teams, Zoom, OneDrive, Spotify...).
+      Se cierran como si pulsaras la X. Si algo tiene datos sin guardar, te lo pregunta y NO se fuerza.
+      Solo se fuerza el cierre de procesos que no tienen ventana.
+   2. Borra archivos temporales del usuario con mas de 24 horas (carpeta Temp y CrashDumps).
+      Nunca toca Documentos, Descargas ni la Papelera.
+   3. Opcional: plan de energia de alto rendimiento (se restaura al volver a Brasa OS).
+   4. Abre el juego y le sube la prioridad a "Alta" cuando aparece.
+  La primera vez te pide confirmacion. Cada opcion se puede apagar. Discord NO se cierra por defecto.
+  "Cerrar Brasa OS al jugar" libera la memoria de la propia app (tendras que abrirla de nuevo).
+  Nunca se cierran: explorer, launchers (Steam, Epic, Riot...), anticheats, controladores ni antivirus.
+  Opciones avanzadas: archivo optimizacion.json en %APPDATA%\brasa-os\datos
+   ("extraCerrar": ["nombre"], "nuncaCerrar": ["nombre"]).
+
+CONTROLES
+  Flechas mover, Enter abrir, Esc volver. Con control: cruceta, A abre, B vuelve.
+  F11 pantalla completa, Ctrl+Q cerrar.
+
+SI ALGO FALLA
+  Mira %APPDATA%\brasa-os\datos\escaneo.log (escaneo) y ultimo-informe.json (optimizacion).
+
+
+NOVEDADES 3.1
+  - Perfil estilo Xbox: pulsa tu avatar/nombre (arriba a la izquierda). Avatar, nombre, nivel,
+    Brasa Points, estadisticas (juegos, sesiones, tiempo jugado aproximado) y 11 logros.
+    Los datos se guardan en este equipo.
+  - Menu Guia: tecla Tab o boton Menu del mando. Perfil, Ajustes, Tienda, Buscar y las acciones
+    Suspender / Reiniciar / Apagar / Cerrar sesion / Salir (todas piden confirmacion).
+  - Barra inferior con botones segun lo que estes haciendo, bateria (solo portatiles) y red.
+  - Tienda Brasa: los juegos publicados por el dueno se instalan con un boton. Ver LEEME-TIENDA.txt.
+  - El titulo del juego seleccionado ya no queda tapado por las casillas.
+  - "Nombre en Brasa OS" ahora funciona dentro de la app (antes usaba un cuadro que Electron no tiene).
+
+INSTALACION SIMPLE PARA EL USUARIO FINAL (3.1)
+  Tu (dueno) creas el instalador UNA vez con "Crear instalador.bat": si falta Node.js lo instala solo.
+  Sale un unico archivo  dist\Brasa-OS-Setup-3.1.1.exe . Ese es el que le das a la gente.
+  El usuario hace doble clic y listo: se instala solo (sin pedir carpeta ni permisos de administrador),
+  crea el acceso en el escritorio y en el menu Inicio y abre Brasa OS. No necesita Node ni nada mas.
+
+SI UN JUEGO NO ABRE
+  Brasa OS escribe un registro de cada intento en  %APPDATA%\brasa-os\datos\lanzamiento.log
+  (pega ahi la ruta en el Explorador). Tambien estan escaneo.log y ultimo-informe.json.
+  La optimizacion ya no puede bloquear el arranque: si falla o pasa de 25 segundos, el juego abre igual.

@@ -1,0 +1,49 @@
+TIENDA BRASA  (solo tu publicas; los usuarios solo instalan)
+===========================================================
+
+COMO FUNCIONA LA SEGURIDAD
+  - Tu catalogo (catalogo.json) se FIRMA con una clave privada que se crea en TU PC.
+  - La app lleva dentro la clave PUBLICA. Solo acepta catalogos con tu firma.
+    Nadie mas puede publicar juegos en tu tienda, aunque sepa tu direccion de hosting.
+  - Cada juego (.zip) tiene su huella SHA-256 dentro del catalogo firmado. Si el archivo cambia,
+    la app lo descarta. Tambien rechaza zips con rutas peligrosas o enlaces simbolicos.
+  - La app guarda el numero de serie del catalogo y rechaza uno mas viejo (evita que reinstalen
+    una version antigua y vulnerable).
+  - La clave privada NUNCA va en la app ni en el zip. Esta en  %USERPROFILE%\.brasa-tienda\clave-privada.pem
+    HAZ UN RESPALDO de ese archivo. Si lo pierdes tendras que crear otra clave y volver a
+    construir el instalador. Si alguien la copia, puede publicar como tu.
+
+PASOS (una sola vez)
+  1. Elige donde alojar la carpeta "publicado". Opciones gratis:
+       - Un repositorio de GitHub (activa GitHub Pages, o usa la direccion "raw").
+       - GitHub Releases para los .zip grandes (el repo no admite archivos de mas de 100 MB).
+     La direccion debe ser https y terminar en  /catalogo.json
+  2. Doble clic en  "Publicar juegos.bat"  >  1) Preparar mi tienda.
+     Pega esa direccion. Se crea tu clave y se escribe tienda-config.json.
+  3. Ejecuta "Crear instalador.bat" otra vez: asi la app lleva tu clave y tu direccion.
+
+PUBLICAR O ACTUALIZAR UN JUEGO
+  1. "Publicar juegos.bat" > 2) Publicar o actualizar un juego.
+     Te pregunta la carpeta del juego, el .exe que lo abre, nombre, version, descripcion,
+     imagen vertical (portada) e imagen ancha (fondo). Todo es opcional salvo carpeta, .exe e id.
+  2. Se crea la carpeta  publicado\  con catalogo.json, catalogo.sig, games\ e images\.
+  3. Sube el CONTENIDO de publicado\ a tu hosting (reemplaza lo anterior).
+     Si el .zip pesa mas de 100 MB: sube el zip a GitHub Releases y, al publicar, pega esa
+     direccion cuando te la pida ("otra direccion https").
+  Para ACTUALIZAR: publica de nuevo con el mismo id y una version mas alta (1.0.1, 1.1.0...).
+  A los usuarios les aparece "Actualizar".
+  Para QUITAR un juego: opcion 3 y vuelve a subir catalogo.json y catalogo.sig.
+
+LO QUE VE EL USUARIO
+  Tienda (icono de la barra superior o menu Guia): un juego destacado, la lista de juegos,
+  detalle con Instalar / Jugar / Actualizar / Desinstalar y barra de progreso.
+  Los juegos instalados aparecen en "Mis juegos" y se abren con la optimizacion normal.
+  Se instalan en %LOCALAPPDATA%\Brasa OS\juegos\<id>.
+  Sin internet se muestra la ultima lista guardada (ya verificada).
+
+REQUISITOS DE TUS JUEGOS
+  - El .zip debe tener los archivos en la raiz (no dentro de una carpeta extra). La herramienta
+    lo hace asi automaticamente a partir de la carpeta que le indiques.
+  - El .exe se indica relativo a esa carpeta (por ejemplo  Juego.exe  o  bin\Juego.exe).
+  - Si el juego guarda partidas dentro de su carpeta, se pierden al desinstalar (la app avisa).
+  - Windows SmartScreen puede avisar la primera vez de un .exe sin firma digital. Es normal.
